@@ -46,6 +46,11 @@ export const customerPath = (customer: CustomerKey) => `${customer.ARDivisionNo}
 
 export const customerURL = (customer: CustomerKey) => `/account/${encodeURIComponent(customerPath(customer))}`;
 export const customerCartURL = (customer: CustomerKey, cartId?: number) => {
+    if (!cartId) {
+        return generatePath('/account/:customerSlug/carts', {
+            customerSlug: customerSlug(customer),
+        })
+    }
     return generatePath('/account/:customerSlug/carts/:cartId', {
         customerSlug: customerSlug(customer),
         cartId: `${cartId}`
