@@ -19,19 +19,6 @@ const debug = _debug('chums:server:render');
 // Ensure these paths stay matched with /src/app/App routes
 const validRoutes: RegExp = /^\/($|home|products|pages|set-password|signup|reset-password|login|logout|profile|account)/;
 
-async function loadMainCSS(): Promise<string> {
-    try {
-        const file = await fs.readFile('./public/css/chums-b2b.css');
-        return Buffer.from(file).toString();
-    } catch (err: unknown) {
-        if (err instanceof Error) {
-            debug("loadMainCSS()", err.message);
-            return Promise.reject(err);
-        }
-        return Promise.reject(new Error(err?.toString()));
-    }
-}
-
 async function loadVersionNo(): Promise<string | null> {
     try {
         const file = await fs.readFile('./package.json');
@@ -140,9 +127,7 @@ export async function renderApp(req: Request, res: Response<unknown, HasNonce & 
             //Do nothing here
         }
 
-        const css = await loadMainCSS();
-
-        const _html = renderToString(<B2BHtml url={req.url} css={css} store={store}
+        const _html = renderToString(<B2BHtml url={req.url} store={store}
                                               cspNonce={res.locals.cspNonce}
                                               manifestFiles={manifestFiles}
                                               swatchTimestamp={swatchMTime.toString(36)}/>);

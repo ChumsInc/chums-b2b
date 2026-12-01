@@ -21,14 +21,13 @@ const inlineJSHeadContent = (versionNo: string) => {
 
 export interface B2BHtmlProps {
     url: string;
-    css: string;
     store: EnhancedStore
     manifestFiles: ManifestFiles;
     swatchTimestamp?: string;
     cspNonce: string;
 }
 
-export default function B2BHtml({url, css, store, manifestFiles, swatchTimestamp, cspNonce}: B2BHtmlProps) {
+export default function B2BHtml({url, store, manifestFiles, swatchTimestamp, cspNonce}: B2BHtmlProps) {
     const state: PreloadedState = store.getState();
     const preloadedStateJSON = JSON.stringify(state).replace(/</g, '\\u003c');
     return (
@@ -48,7 +47,6 @@ export default function B2BHtml({url, css, store, manifestFiles, swatchTimestamp
             <link rel="apple-touch-icon" sizes="152x152" href="/images/icons/apple-touch-icon-152x152.png"/>
             <link rel="apple-touch-icon" sizes="180x180" href="/images/icons/apple-touch-icon-180x180.png"/>
 
-            <style dangerouslySetInnerHTML={{__html: css}} nonce={cspNonce}/>
             <link rel="stylesheet" href={`/b2b-swatches/swatches.css?version=${swatchTimestamp}`}
                   nonce={cspNonce}/>
             <link rel="stylesheet" href="/css/has-bootstrap.css" nonce={cspNonce}/>
